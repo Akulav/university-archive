@@ -1,0 +1,45 @@
+# Push a tag like v1.1.0 to publish a GitHub release: the version's section of CHANGELOG.md becomes the notes and the
+# whole archive (only what git tracks, built programs included) is attached as university-archive-vX.Y.Z.tar.gz.
+# Nothing is built: every project is kept as it was handed in.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Every project folder is listed in the README
+        run: |
+          missing=0
+          for d in */; do
+            d="${d%/}"
+            case "$d" in assets|docs) continue ;; esac
+            grep -q "](${d})" README.md || { echo "::error::$d is not linked from README.md"; missing=1; }
+          done
+          exit $missing
+
+      - name: Release notes from CHANGELOG.md (the tag needs its section)
+        run: |
+          awk "/^## \[${GITHUB_REF_NAME#v}\]/{f=1;next} /^## \[/{f=0} f" CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::CHANGELOG.md has no section ## [${GITHUB_REF_NAME#v}]"; exit 1; }
+
+      - name: Source tarball
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz --prefix="university-archive-${GITHUB_REF_NAME}/" -o "dist/university-archive-${GITHUB_REF_NAME}.tar.gz" "$GITHUB_REF_NAME"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz --title "University Archive $GITHUB_REF_NAME" --notes-file notes.md

@@ -14,6 +14,13 @@ its own README. The root `README.md` is the index and the highlights page.
   its maintained successor is the `offline-password-manager` repo / SeePass). Describe them honestly, don't patch them.
 - When adding a project: new top-level folder, its own README, and an entry in the root `README.md`.
 
+## Release
+
+No version file: `CHANGELOG.md` is the record. For a release add `## [X.Y.Z] - date` there, commit, push a `vX.Y.Z`
+tag. `.github/workflows/release.yml` checks every top-level folder is linked from `README.md`, requires the tag's
+changelog section (its notes) and publishes the release with the whole archive as a source tarball (`git archive`).
+Like github.com/Akulav/auto-node.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships. It is local only (`graphify-out/` is git-ignored).

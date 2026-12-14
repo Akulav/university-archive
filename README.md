@@ -9,8 +9,9 @@
 Bootloaders and lexers, search and game AI, encrypted UDP, Elixir stream processing, microservices, WebGL and data
 analysis: the path from a first C program to distributed systems.
 
+[![Release](https://img.shields.io/github/v/release/Akulav/university-archive?style=for-the-badge&color=7c5cff)](https://github.com/Akulav/university-archive/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Akulav/university-archive/total?style=for-the-badge&color=1e3a8a)](https://github.com/Akulav/university-archive/releases)
 ![Projects](https://img.shields.io/badge/projects-28-7c5cff?style=for-the-badge)
-![Languages](https://img.shields.io/badge/languages-8-1e3a8a?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-archived-5c6270?style=for-the-badge)
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
@@ -24,7 +25,10 @@ analysis: the path from a first C program to distributed systems.
 
 [Highlights](#-highlights) ·
 [All projects](#-all-projects) ·
-[Running them](#-running-them)
+[Running them](#-running-them) ·
+[Documentation](#-documentation)
+
+**[⬇ Download the latest release](https://github.com/Akulav/university-archive/releases/latest)**
 
 </div>
 
@@ -165,6 +169,31 @@ Each folder's README has the exact steps. In general:
 | **JavaScript** (WebGL) | A browser with WebGL | Open the folder's `.html` page (or serve the folder) |
 | **x86 assembly** | NASM and QEMU | Run the `FULL` script: it builds a floppy image and boots it in QEMU |
 | **Unity** | Unity 2019.3.x | Open the folder in Unity Hub; `Library/` is rebuilt on first open |
+
+The [latest release](https://github.com/Akulav/university-archive/releases/latest) has the whole archive as one
+`university-archive-vX.Y.Z.tar.gz`, built programs included, so the ready-to-run projects need no build.
+
+## 🏷️ Releases
+
+Add the change to [CHANGELOG.md](CHANGELOG.md) under a new `## [X.Y.Z] - date`, commit, then push the tag:
+
+```bash
+git tag v1.0.0 && git push origin main v1.0.0
+```
+
+[`release.yml`](.github/workflows/release.yml) checks that every project folder is linked from this README, takes
+the notes from the changelog and publishes the release with the archive attached.
+
+## 📚 Documentation
+
+- Every project folder has its own `README.md`: what it does, how it was built and how to run it
+- [CHANGELOG.md](CHANGELOG.md): what was added or changed in the archive, per release
+- [CLAUDE.md](CLAUDE.md): notes for AI coding assistants working on this repo
+
+## 🙏 Credits
+
+University coursework and internship projects; third-party libraries and assets keep their own licenses, noted in
+each project's README.
 
 ---
 
