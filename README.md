@@ -9,8 +9,9 @@
 Bootloaders and lexers, search and game AI, encrypted UDP, Elixir stream processing, microservices, WebGL and data
 analysis: the path from a first C program to distributed systems.
 
-[![Release](https://img.shields.io/github/v/release/Akulav/university-archive?style=for-the-badge&color=7c5cff)](https://github.com/Akulav/university-archive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Akulav/university-archive/total?style=for-the-badge&color=1e3a8a)](https://github.com/Akulav/university-archive/releases)
+[![Version](https://img.shields.io/github/v/release/Akulav/university-archive?style=for-the-badge&label=version&color=7c5cff)](CHANGELOG.md)
+[![Commits](https://img.shields.io/github/last-commit/Akulav/university-archive/main?style=for-the-badge&label=updated)](https://github.com/Akulav/university-archive/commits/main)
+[![Build](https://img.shields.io/github/actions/workflow/status/Akulav/university-archive/ci.yml?branch=main&style=for-the-badge&label=build)](https://github.com/Akulav/university-archive/actions/workflows/ci.yml)
 ![Projects](https://img.shields.io/badge/projects-28-7c5cff?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-archived-5c6270?style=for-the-badge)
 
@@ -26,9 +27,13 @@ analysis: the path from a first C program to distributed systems.
 [Highlights](#-highlights) ·
 [All projects](#-all-projects) ·
 [Running them](#-running-them) ·
+[Network APIs](docs/API.md) ·
+[Releases](#%EF%B8%8F-releases) ·
 [Documentation](#-documentation)
 
-**[⬇ Download the latest release](https://github.com/Akulav/university-archive/releases/latest)**
+### [⬇ Download the latest release](https://github.com/Akulav/university-archive/releases/latest)
+
+<sub>Every version is a <a href="https://github.com/Akulav/university-archive/releases">GitHub Release</a> with its source archives (.zip, .tar.gz) and their SHA-256 checksums. Built programs are committed, so the archives run as they are.</sub>
 
 </div>
 
@@ -170,23 +175,33 @@ Each folder's README has the exact steps. In general:
 | **x86 assembly** | NASM and QEMU | Run the `FULL` script: it builds a floppy image and boots it in QEMU |
 | **Unity** | Unity 2019.3.x | Open the folder in Unity Hub; `Library/` is rebuilt on first open |
 
-The [latest release](https://github.com/Akulav/university-archive/releases/latest) has the whole archive as one
-`university-archive-vX.Y.Z.tar.gz`, built programs included, so the ready-to-run projects need no build.
+The [latest release](https://github.com/Akulav/university-archive/releases/latest) has the whole archive as
+**Source code** (`.zip` or `.tar.gz`), built programs included, so the ready-to-run projects need no build. Check a
+download against `university-archive-X.Y.Z-SHA256SUMS.txt` with `sha256sum -c`.
 
 ## 🏷️ Releases
 
-Add the change to [CHANGELOG.md](CHANGELOG.md) under a new `## [X.Y.Z] - date`, commit, then push the tag:
+Versions follow [Semantic Versioning](https://semver.org/) with the version in [`VERSION`](VERSION): a new project is a
+minor version, README and documentation fixes a patch. The convention is the same in every Akulav web-app repository
+and is written down in [docs/RELEASING.md](docs/RELEASING.md). In short: add `## [X.Y.Z] - YYYY-MM-DD` to
+[CHANGELOG.md](CHANGELOG.md), set `VERSION`, check with `bash .github/scripts/version.sh`, commit as
+`vX.Y.Z: <summary>`, then push the tag:
 
 ```bash
-git tag v1.0.0 && git push origin main v1.0.0
+git tag v1.1.0 && git push origin main v1.1.0
 ```
 
-[`release.yml`](.github/workflows/release.yml) checks that every project folder is linked from this README, takes
-the notes from the changelog and publishes the release with the archive attached.
+[`ci.yml`](.github/workflows/ci.yml) runs on every push: the version file and changelog agree, every project folder
+is linked from this README and has its own README, and every relative link in the root documents works.
+[`release.yml`](.github/workflows/release.yml) reruns those checks, verifies the tag matches `VERSION` and publishes the
+release with the changelog section as its notes, GitHub's source archives and their SHA-256 checksums.
 
 ## 📚 Documentation
 
 - Every project folder has its own `README.md`: what it does, how it was built and how to run it
+- [docs/API.md](docs/API.md): the network protocols of the four projects that have one (cloud-service, PR-LAB-1,
+  the RTP labs, safe_udp): every message, what it does, how and why
+- [docs/RELEASING.md](docs/RELEASING.md): versioning, changelog and how a release is published
 - [CHANGELOG.md](CHANGELOG.md): what was added or changed in the archive, per release
 - [CLAUDE.md](CLAUDE.md): notes for AI coding assistants working on this repo
 

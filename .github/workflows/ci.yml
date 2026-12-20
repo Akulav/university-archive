@@ -1,0 +1,54 @@
+# CI: basic checks on every push to main and every pull request; release.yml runs them again before a release.
+# "Version" is the same in every Akulav web-app repository (docs/RELEASING.md); "Checks" is this project's own.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: The version file and CHANGELOG.md agree
+        run: bash .github/scripts/version.sh
+
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every project folder is listed in the README
+        run: |
+          missing=0
+          for d in */; do
+            d="${d%/}"
+            case "$d" in assets|docs) continue ;; esac
+            grep -q "](${d})" README.md || { echo "::error::$d is not linked from README.md"; missing=1; }
+            [ -f "$d/README.md" ] || { echo "::error::$d has no README.md"; missing=1; }
+          done
+          exit $missing
+      - name: Every relative link in the root documents points at a file that exists
+        run: |
+          bad=0
+          for doc in README.md CHANGELOG.md docs/*.md; do
+            dir=$(dirname "$doc")
+            for link in $(grep -oE '\]\([^)# ]+' "$doc" | sed 's/^](//' | grep -v ':'); do
+              [ -e "$dir/$link" ] || { echo "::error file=$doc::broken link $link"; bad=1; }
+            done
+          done
+          exit $bad

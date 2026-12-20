@@ -16,10 +16,13 @@ its own README. The root `README.md` is the index and the highlights page.
 
 ## Release
 
-No version file: `CHANGELOG.md` is the record. For a release add `## [X.Y.Z] - date` there, commit, push a `vX.Y.Z`
-tag. `.github/workflows/release.yml` checks every top-level folder is linked from `README.md`, requires the tag's
-changelog section (its notes) and publishes the release with the whole archive as a source tarball (`git archive`).
-Like github.com/Akulav/auto-node.
+The shared convention is in `docs/RELEASING.md`: note changes under `## [Unreleased]` in `CHANGELOG.md`; for a
+release turn them into `## [X.Y.Z] - YYYY-MM-DD` (new project = minor, README/docs fix = patch), set the same number
+in `VERSION`, check with `bash .github/scripts/version.sh`, commit as `vX.Y.Z: <summary>`, push a `vX.Y.Z` tag.
+`.github/workflows/ci.yml` checks the version, that every top-level folder is linked from `README.md` and has its own
+README, and that relative links in the root documents work; `release.yml` reruns it, verifies tag = `VERSION` and
+publishes the release with the changelog notes, GitHub's source archives and `university-archive-X.Y.Z-SHA256SUMS.txt`.
+The network protocols of cloud-service, PR-LAB-1, the RTP labs and safe_udp are documented in `docs/API.md`.
 
 ## graphify
 
